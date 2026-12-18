@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Studio objects</title>
+<style>
+@font-face{font-family:Albert;src:url(data:font/woff2;base64,FONTDATA) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#25292d;--quiet:#5a6066;--paper:#fafbfc;--wash:#ffffff9c;--side:clamp(16px,1.7vw,30px);--top:max(18px,env(safe-area-inset-top));--base:max(18px,env(safe-area-inset-bottom));color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:500 15px/1.4 Albert,system-ui,sans-serif;color:var(--ink);background:#dedfe0;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body:before{position:fixed;inset:0;content:'';z-index:-1;background:radial-gradient(ellipse 90% 72% at 48% 46%,#eeeeef 0%,#dedfe0 60%,#c5c7c9 100%)}
+body:not([data-page=objects]){overflow:hidden}body[data-page=room]:not(.swapping):before,body.swapping #room,body.lifting #room{background:radial-gradient(ellipse at 48% 48%,#434e60 0%,#2b3342 52%,#191f2a 94%)}body[data-page=room]{color:#f8faff;--wash:#ffffff19;--quiet:#d5dae0}
+[hidden]{display:none!important}button,input,a{color:inherit;font:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:0;padding:0;background:none;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid currentColor;outline-offset:3px}button:disabled{opacity:.4}a{text-decoration:none}
+.round{position:fixed;top:var(--top);left:var(--side);z-index:8;width:clamp(44px,3.6vw,54px);aspect-ratio:1;border-radius:50%;background:var(--wash);display:grid;place-items:center;backdrop-filter:blur(12px)}.round.right{left:auto;right:var(--side)}.round:hover{background:color-mix(in srgb,var(--wash),white 28%)}svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
+#objects{padding:clamp(78px,5.23vw,104px) 3.25vw 6vh;min-height:100dvh}#shelf{--cols:8;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-width:1776px;margin:auto;gap:0}#shelf.large{--cols:5}
+.piece{position:relative;display:block;aspect-ratio:1.21;isolation:isolate;min-width:0;width:100%;border-radius:16px}.piece canvas,.specimen canvas{display:block;width:100%;position:relative;image-rendering:pixelated}.piece canvas{transition:transform .25s ease;pointer-events:none}
+@media(hover:hover){.piece:hover canvas,.piece:focus-visible canvas{transform:translateY(-4%)}}
+#hint{position:fixed;pointer-events:none;font-size:13px;font-weight:550;z-index:6;background:#ffffffed;border-radius:6px;color:var(--ink);padding:5px 10px;box-shadow:0 3px 13px #3c302012;max-width:min(320px,80vw);text-wrap:balance;text-align:center}
+#filter{position:fixed;right:var(--side);top:calc(var(--top) + 63px);background:var(--paper);border-radius:18px;z-index:7;padding:19px 24px;width:min(290px,calc(100% - 32px));box-shadow:0 14px 54px #33241826;max-height:calc(100dvh - 110px);overflow:auto}#filter input{width:100%;background:none;border:0;border-bottom:1px solid #d3d6da;padding:6px 0 10px;margin-bottom:12px;font-size:16px}#filter button{width:100%;text-align:left;padding:7px 0;display:flex;align-items:center;justify-content:space-between}#filter button[aria-pressed=true]:after{content:'';background:currentColor;height:6px;width:6px;border-radius:100%}#filter button:hover{text-decoration:underline;text-underline-offset:4px}#scale{border-top:1px solid #d3d6da;margin-top:8px;padding-top:14px!important}#empty{padding:29vh 0;text-align:center}
+#detail{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:72px var(--side) var(--base)}#detail{text-align:center}.specimen{position:relative;isolation:isolate;max-width:100%;width:min(68vw,69vh,670px);margin:0 auto 4vh}.specimen canvas{touch-action:none;cursor:grab;filter:drop-shadow(2px 12px 8px #3c27140e)}.specimen canvas:active{cursor:grabbing}h1{font:400 clamp(28px,3.1vw,50px)/1.08 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:0;max-width:21em}#author{margin:.5em 0 0;color:var(--quiet)}.actions{display:flex;align-items:center;justify-content:center;gap:clamp(17px,2.2vw,34px);flex-wrap:wrap;margin-top:24px;font-size:14px}.actions>*{padding:9px 0}.actions>*:hover{text-decoration:underline;text-underline-offset:4px}.actions>*:first-child{background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:32px;text-decoration:none}
+#room{position:fixed;inset:0;isolation:isolate;user-select:none}#play{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden}#play:active{cursor:grabbing}body[data-page=room] .round{--wash:#24213389}#play.over{cursor:pointer}#world{position:absolute;left:50%;top:50%;width:608px;height:546px;transform-origin:center}#world:before{content:'';position:absolute;inset:58% 9% -4%;background:radial-gradient(ellipse closest-side,#110d20ce,transparent)}#play canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:9;pointer-events:none}
+body.lifting #detail{z-index:2}body.lifting .specimen canvas{opacity:0}body.lifting #flight{pointer-events:none}
+@media(max-width:1150px){#shelf{--cols:7}}@media(max-width:930px){#shelf{--cols:6}#shelf.large{--cols:4}}@media(max-width:740px){#shelf{--cols:5}#shelf.large{--cols:3}}
+@media(max-width:560px){#shelf{--cols:3;row-gap:10px}#shelf.large{--cols:2}#objects{padding-inline:12px}.specimen{width:min(90vw,53vh)}.actions{gap:16px;font-size:13px}}
+@media(max-height:540px) and (orientation:landscape){#detail{padding:8px 60px}.specimen{width:61vh;margin-bottom:4px}.actions{margin-top:10px}}
+#flight{position:fixed;inset:0;width:100%;height:100%;z-index:7;touch-action:none;image-rendering:pixelated}
+body.swapping #objects{visibility:hidden}body.swapping #room{pointer-events:none}
+body.swapping .piece canvas{transform:none;transition:none}body.swapping .round{--wash:#ffffffad;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.piece canvas{transition:none;transform:none}}
+#filter small{display:block;margin-top:12px;color:var(--quiet);font-size:12px}
+</style></head><body data-page="objects">
+<div id="loading" role="status"></div>
+<canvas id="flight" aria-hidden="true" hidden></canvas>
+<button class="round" id="left" hidden></button><button class="round right" id="right" hidden></button>
+<main id="objects" hidden><div id="shelf"></div><div id="empty" hidden>No matches.</div>
+<div id="filter" hidden><input type="search" aria-label="Search objects" placeholder="Search objects" autocomplete="off"><div id="categories"></div><button id="scale">Larger objects</button><small id="weatherCredit" hidden>Weather data: Open-Meteo · CC BY 4.0</small></div></main>
+<div id="hint" hidden></div>
+<section id="detail" hidden><div><div class="specimen"><canvas tabindex="0" aria-label="Drag to rotate. Tap to pause." width="720" height="576"></canvas></div><h1></h1><p id="author" hidden></p><div class="actions"><button id="find">In the room</button><span id="shops" style="display:contents"></span></div></div></section>
+<section id="room" hidden><div id="play" tabindex="0" aria-label="Select an object to view it. Drag to rotate, pinch to zoom, or use the arrow keys. Enter opens the object at the center."><div id="world"></div><canvas id="studioView"></canvas><canvas id="overlay"></canvas></div></section>
+<script type="text/plain" id="font-license">FONTLICENSE</script><script>
+const craft=(()=>{
+MODEL_JS
+INK_JS
+return {model,render};})();
+</script>
+<script>CATALOG_JS</script><script>
+// Neutral daylight. Keep the warm ramps for wood, paper lights and colored objects.
+const studioPalette=`111624 202636 303849 424d60 5a6576 778394 969fac c1c5c9
+ 514650 71666c 96898a aeb3b7 d5c7b9 e5dbd2 e5e7e9 fafbfc
+ 443139 64413a 87533e a86d48 c78955 e2a668 efbf85 ffdaa9
+ 852c4c cc4651 f56154 ff9371 ffa52e ffce55 ffe794 fffac9
+ 103b43 13565a 1f7064 319a70 70bd77 b0d17a 87974b 526035
+ 202c50 344589 415ec5 367ffa 5cb9ff 74e6ee a9c9fc e0efff`;
+VIEWER_JS</script><script>
+(async()=>{
+PLACES_JS
+LAYOUT_JS
+SCENE_JS
+OBJECTS_JS
+MAIN_JS
+WEATHER_JS
+ROOM_JS
+MOTION_JS
+start();on('#loading',false);requestAnimationFrame(tick);
+})().catch(e=>{document.querySelector('#loading').textContent=e.message;console.error(e)})
+</script></body></html>

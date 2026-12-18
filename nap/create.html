@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Room weather</title>
+<style>
+body{margin:0;background:#1c2432;color:#fafbfc;min-height:100svh;display:grid;place-items:center;font:16px/1.55 system-ui,sans-serif}main{width:min(26rem,88vw)}h1{font:normal clamp(2.25rem,7vw,3.4rem)/1.14 Georgia,serif;margin:0}p{color:#cbd4e1;margin:20px 0 30px}button{display:block;font:inherit;font-weight:500;background:#fafbfc;color:#1c2432;border:0;border-radius:100px;padding:12px 22px;cursor:pointer}button+button{background:none;color:#d3dae6;padding-left:0;font-size:14px}button:disabled{opacity:.5}output{font-size:14px;color:#cbd4e1}
+</style><main><h1>Weather for your room</h1><p>Use your current area for daylight and live weather. Anyone with the HTML can see the approximate location. The room sends only rounded coordinates to Open-Meteo, never a visitor’s location.</p>
+<button id="use">Use my area and download</button><button id="skip">Download without location</button><output role="status"></output></main>
+<script>
+const statusLine=document.querySelector('output'),use=document.querySelector('#use');
+function weatherGrid({latitude,longitude}){return [latitude,longitude].map(x=>Math.round(x*20)/20)}
+function save(point){
+ const page=new TextDecoder().decode(Uint8Array.from(atob('PAGE_DATA'),c=>c.charCodeAt(0)));
+ const link=document.createElement('a');link.download='studio-objects.html';
+ link.href=URL.createObjectURL(new Blob([page.replace('ROOM_REGION',JSON.stringify(point))],{type:'text/html'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ statusLine.textContent=point?'Room ready with local weather.':'Room ready with clock-based daylight only.';
+}
+let pending=false;
+use.onclick=()=>{
+ pending=use.disabled=true;statusLine.textContent='Finding your area…';
+ function finish(point){
+  if(!pending)return;
+  pending=use.disabled=false;
+  if(point)save(point);else statusLine.textContent='Location unavailable. Allow location access or download without it.';
+ }
+ if(!navigator.geolocation)return finish(null);
+ navigator.geolocation.getCurrentPosition(p=>finish(weatherGrid(p.coords)),()=>finish(null),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+};
+document.querySelector('#skip').onclick=()=>{pending=use.disabled=false;save(null)};
+</script></html>
