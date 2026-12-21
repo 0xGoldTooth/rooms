@@ -6,11 +6,13 @@ Download the ZIP, unzip it, and open `nap.html` in a WebGL 2 browser. Use the to
 
 The video is a visual reference, not an automatic import. You’ll need Python 3.9+ and a coding assistant that can read images.
 
-1. Film a slow pan of all four walls, then close-ups of desks and shelves. Measure one large object for scale.
+I recommend the latest version of GPT Astra for its strong spatial reasoning. It’s especially good at figuring out how furniture and objects fit together across different camera angles.
+
+1. Film a slow pan of all four walls, then close-ups of desks and shelves.
 2. Save a few clear frames as screenshots. Crop out faces, screens, addresses, and private details. Keep the video and frames outside the repo.
 3. Open the project in your coding assistant, attach the frames, and paste this prompt:
 
-   > Recreate my room in this pixel-art style. My desk is ___ cm wide. Sketch the floor plan and list visible objects first. Ask about anything unclear. Update the walls in `nap/scene.js`, models in `src/accessories.cjs`, items in `src/catalog.js`, positions in `nap/layout.js`, and gallery order in `nap/places.js`. Keep the controls working. Use drawn shapes, not my photos.
+   > Recreate my room in this pixel-art style. Sketch the floor plan and list visible objects first. Ask about anything unclear. Update the walls in `nap/scene.js`, models in `src/accessories.cjs`, items in `src/catalog.js`, positions in `nap/layout.js`, and gallery order in `nap/places.js`. Keep the controls working. Use drawn shapes, not my photos.
 
 4. Run `python3 -I nap/build.py` from the project folder. Reopen `nap.html`, compare it with your video, and adjust the layout. Share only the finished `nap.html` after reviewing it.
 
