@@ -17,7 +17,13 @@
 *.blend*
 *.glb
 .private/
-film/
+/film/*
+!/film/render-short.mjs
+!/film/short-stage.js
+!/film/short-timeline.js
+!/film/short-foley.py
+!/film/check-short.py
+cut-*/
 screenshots/
 node_modules/
 __pycache__/

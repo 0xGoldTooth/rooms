@@ -16,4 +16,19 @@ The video is a visual reference, not an automatic import. You’ll need Python 3
 
 `create-room.html` exports the existing scene with optional weather. Choosing **Use my area** embeds readable approximate coordinates. Choose **Download without location** for public copies.
 
+## Render the 28-second demo
+
+[film/](film/) contains the animation, sound effects, MP4 renderer and checks. The original recording is private. The book labels are hand-tracked, not automatic detection.
+
+Use Python 3.9+, Node.js 22.12+, FFmpeg with ffprobe, and Chrome. Outside macOS, set `CHROME` to the browser executable. For your own footage, adjust the two timestamps and crops in `render-short.mjs`, screen masks and book corners in `short-timeline.js`, and shelf layout in `short-stage.js`. The defaults expect portrait 2160×3840 footage at 24 fps with shots at 84 and 107.25 seconds.
+
+```sh
+out=$(mktemp -d)
+python3 -I film/short-foley.py "$out/effects.wav"
+node film/render-short.mjs /path/to/source.mov "$out" "$out/effects.wav" "$out/demo.mp4"
+python3 -I film/check-short.py "$out/demo.mp4"
+```
+
+Keep the output folder private. It includes unmasked frames and a browser profile. Review `demo.mp4` before sharing.
+
 Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Font: [Albert Sans](src/OFL.txt).
